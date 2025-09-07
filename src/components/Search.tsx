@@ -1,7 +1,8 @@
 import {BiCaretDown, BiCheck, BiSearch} from 'react-icons/bi';
 import {useState} from 'react';
+import type { Appointment } from '../types/appointment';
 
-const Dropdown = ({sortBy, orderBy, onSortByChange, onOrderByChange}: {sortBy: string; orderBy: string; onSortByChange: (value: string) => void; onOrderByChange: (value: string) => void}) => {
+const Dropdown = ({sortBy, orderBy, onSortByChange, onOrderByChange}: {sortBy: string; orderBy: string; onSortByChange: (value: keyof Appointment) => void; onOrderByChange: (value: string) => void}) => {
 	return (
 		<div
 			className="origin-top-right absolute right-0 mt-2 w-56
@@ -61,7 +62,7 @@ const Search = ({
 	orderBy: string;
 	sortBy: string;
 	onOrderByChange: (value: string) => void;
-	onSortByChange: (value: string) => void;
+	onSortByChange: (value: keyof Appointment) => void;
 }) => {
 	const [toggleDropdown, SetToggleDropdown] = useState(false);
 
@@ -102,7 +103,7 @@ const Search = ({
 							<Dropdown
 								sortBy={sortBy}
 								orderBy={orderBy}
-								onSortByChange={(mySort: string) => onSortByChange(mySort)}
+								onSortByChange={(mySort: keyof Appointment) => onSortByChange(mySort)}
 								onOrderByChange={(mySort: string) => onOrderByChange(mySort)}
 							/>
 						)}

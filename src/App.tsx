@@ -7,9 +7,9 @@ import type {Appointment} from './types/appointment';
 import AppointmentInfo from './components/AppointmentInfo';
 
 function App() {
-	const [appointmentList, setAppointmentList] = useState([]);
-	const [query, setQuery] = useState('');
-	const [sortBy, setSortBy] = useState('petName');
+	const [appointmentList, setAppointmentList] = useState<Appointment[]>([]);
+	const [query, setQuery] = useState<string>('');
+	const [sortBy, setSortBy] = useState<keyof Appointment>('petName');
 	const [orderBy, setOrderBy] = useState('asc');
 
 	const filteredAppointments: Appointment[] = appointmentList
@@ -61,7 +61,7 @@ function App() {
 				orderBy={orderBy}
 				onOrderByChange={(mySort: string) => setOrderBy(mySort)}
 				sortBy={sortBy}
-				onSortByChange={(mySort: string) => setSortBy(mySort)}
+				onSortByChange={(mySort: keyof Appointment) => setSortBy(mySort)}
 			/>
 
 			<ul className="divide-y divide-gray-200">

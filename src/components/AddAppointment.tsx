@@ -1,7 +1,8 @@
 import {BiCalendarPlus} from 'react-icons/bi';
 import {useState} from 'react';
+import type { Appointment } from '../types/appointment';
 
-const AddAppointment = ({onSendAppointment, lastId}) => {
+const AddAppointment = ({onSendAppointment, lastId}: {onSendAppointment: (appointment: Appointment) => void; lastId: number}) => {
 	const clearedData = {
 		ownerName: '',
 		petName: '',
@@ -14,8 +15,8 @@ const AddAppointment = ({onSendAppointment, lastId}) => {
 	const [formData, setFormData] = useState(clearedData);
 
 	function formDataPublish() {
-		const appointmentInfo = {
-			id: lastId + 1,
+		const appointmentInfo: Appointment = {
+			id: String(lastId + 1),
 			ownerName: formData.ownerName,
 			petName: formData.petName,
 			aptDate: formData.aptDate + ' ' + formData.aptTime,
